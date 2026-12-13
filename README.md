@@ -1,7 +1,121 @@
-# ArmBridge 下载
+# ArmBridge
 
-[下载最新版本](https://github.com/z980944038-dev/armbridge-downloads/releases/latest)
+**English** | [简体中文](README.zh-CN.md)
 
-公开版本提供 Windows x64 完整安装包（`.exe`）、macOS 通用安装包（`.pkg`）和 `SHA256SUMS.txt`。手机安装资源随桌面安装包内置。
+**ArmBridge** is a cross-platform iOS / iPadOS compatibility layer and mobile touch adaptation toolkit built on the MIT-licensed [Slashplayed](https://github.com/paulstraw/slashplayed) project (`Copyright (c) 2026 Straw Dynamics`).
 
-Windows 和 macOS 用户可在程序内点击「检查更新」，再通过系统浏览器下载对应的新安装包。
+> **[Download Latest Release (`v1.10.0-cn.37`) →](https://github.com/z980944038-dev/armbridge-downloads/releases/latest)**
+
+---
+
+## Downloads
+
+Every release ships all three platform packages built from the same sealed iOS device kit, defaulting to **Built-in Wireless JIT** (`SPJitHelper.appex`) with one-tap fallback to **External JIT** (StikDebug / SideStore):
+
+| Platform | File | Notes |
+| --- | --- | --- |
+| **macOS (Apple Silicon & Intel)** | `armbridge-compat-macos-universal-<version>.pkg` | Universal installer (`arm64` + `x86_64`), macOS 13+. Includes embedded iOS kit, automatic signing, pairing, and DDI setup. No Xcode required. |
+| **Windows (64-bit)** | `armbridge-compat-windows-x64-setup-<version>.exe` | Windows 10/11 x64 installer. Includes embedded iOS kit, automatic signing, pairing, and DDI setup. |
+| **iOS / iPadOS (Standalone IPA)** | `armbridge-compat-ios-selfsign-<version>.ipa` | Unified self-signing `.ipa` for SideStore, AltStore, Sideloadly, or personal signing certificates. |
+| **Checksums** | `SHA256SUMS.txt` | SHA-256 verification hashes for all release packages. |
+
+---
+
+## Prerequisites (iPhone / iPad)
+
+Complete these two steps on your iPhone or iPad before installing:
+
+1. **Install `LocalDevVPN` (Free on the App Store)**
+   - Required for wireless JIT and on-device pairing.
+   - Open the App Store, search for **`LocalDevVPN`**, and install it.
+   - *Note for Mainland China App Store accounts*: `LocalDevVPN` is not listed in the Mainland China storefront. Sign out of the **App Store only** (App Store → top-right avatar → Sign Out — **never** sign out of iCloud in Settings) and temporarily sign in with a US / HK / JP / KR App Store account to download it.
+2. **Enable Developer Mode**
+   - Connect your iPhone / iPad to your computer once (or wait until the first app install completes), then open **Settings → Privacy & Security → Developer Mode**.
+   - Toggle **Developer Mode** on, confirm the reboot prompt, and tap **Turn On** after restarting.
+
+---
+
+## Installation Guide
+
+### Option A: One-Click Desktop Installer (Recommended — macOS & Windows)
+
+No Xcode or manual pairing tools needed.
+
+1. Download the latest `.pkg` (macOS) or `.exe` (Windows) from **[Releases](https://github.com/z980944038-dev/armbridge-downloads/releases/latest)** and install it.
+2. Connect your iPhone or iPad to your computer via USB cable, unlock the screen, and tap **Trust** if prompted.
+3. Launch **ArmBridge** on your computer.
+4. Sign in with your Apple ID (free Apple IDs work) and enter the 2FA verification code. Your credentials are sent only to Apple's developer services to sign the app onto your own device and are never saved to disk.
+5. Wait for ArmBridge to automatically generate your personal signing certificate, sign and install the iOS app, write the pairing record, and mount the Developer Disk Image (DDI).
+6. On your iPhone / iPad, go to **Settings → General → VPN & Device Management**, tap your Apple ID under *Developer App*, and tap **Trust**.
+
+### Option B: Standalone Self-Signed `.ipa` (SideStore / AltStore / Sideloadly / Personal Cert)
+
+Download `armbridge-compat-ios-selfsign-<version>.ipa` from **[Releases](https://github.com/z980944038-dev/armbridge-downloads/releases/latest)**.
+
+- **Built-in Wireless JIT (Default)**
+  - Keep `PlugIns/SPJitHelper.appex` intact when signing (uses 2 App IDs on a free Apple ID, or any paid/personal certificate).
+  - Pair once (via the desktop companion or iOS 27+ on-device pairing) and turn on **LocalDevVPN** before launching.
+- **External JIT Mode (Single App ID / StikDebug / SideStore)**
+  - If your signing tool strips `PlugIns/` (1-App-ID free signing), ArmBridge automatically falls back to **External JIT** mode. You can also toggle **External JIT** manually inside ArmBridge Settings at any time.
+  - Enable **LocalDevVPN**, attach JIT with **StikDebug**, and launch ArmBridge.
+
+---
+
+## First Launch & Daily Usage
+
+1. **Enable `LocalDevVPN`**
+   - Open `LocalDevVPN` and tap **Connect** before starting a session (required for wireless JIT).
+2. **First-Time Client Setup**
+   - On first launch, ArmBridge downloads official client metadata and encoding indexes. Keep the app in the foreground until finished (screen auto-lock is paused automatically during download).
+3. **7-Day Certificate Renewal (Free Apple IDs)**
+   - Free Apple ID signatures expire after 7 days.
+   - To keep your app running without a computer, enable on-device renewal in ArmBridge Settings while your Apple token is active — or simply re-run the Desktop Companion / SideStore refresh **over the existing app**.
+   - **Never uninstall ArmBridge to renew or update** — uninstalling deletes all locally downloaded game data and addons.
+4. **Usage Quota & Activation**
+   - Free daily usage resets automatically at `00:00` (UTC+8).
+   - Check remaining daily time or enter an activation code in **Settings → Authorization & Activation**.
+5. **Touch Controls, Enlarged UI & Recommended Addons**
+   - **Built-in `SPMobileUI`**: Provides mobile touch controls, enlarged auto-docked bags (drag title bar to move, double-tap title bar to reset, long-press items for right-click), and **enlarged Flight Map (`1.36x` centered) + NPC / Merchant / Quest / Mail / Bank / Loot / Talent / Dialog panels** (toggleable in the in-game Helper menu).
+   - **One-Tap Mobile Addons**: Open **Settings → Addons** inside ArmBridge to install lightweight mobile-friendly addons (`Dialogue UI` for all editions, `Waypoint UI` for Retail & Forever) directly from their authors' official GitHub releases.
+
+---
+
+## Updating ArmBridge
+
+- **Desktop Companion**: Click **Check for Updates** inside ArmBridge (or visit [Releases](https://github.com/z980944038-dev/armbridge-downloads/releases/latest)), download the latest `.pkg` / `.exe`, and install directly over the existing app.
+- **Standalone `.ipa`**: Re-sign and install the new `.ipa` directly over your existing installation — do **not** uninstall first.
+
+---
+
+## Troubleshooting
+
+### Apple Sign-In Fails with `503 Service Temporarily Unavailable` (`gsa.apple.com`)
+- Starting in `v1.10.0-cn.37`, ArmBridge automatically retries transient `503 / 502 / 504 / 429` responses (including post-2FA token exchange).
+- If it still fails when using a proxy or VPN, add a **DIRECT** rule for `gsa.apple.com` (or `apple.com`), or switch to a less congested proxy node and click **Retry**. You do not need to change Apple IDs or uninstall the app.
+
+### "Development Certificate Limit Reached" (Free Apple ID)
+- Free Apple IDs have a limited number of active signing certificates.
+- Click **Retry**; in Step 4, select one unused certificate (e.g., from an older computer or tool) and click **Revoke & Continue**.
+
+### App Crashes Immediately After 7 Days / "Untrusted Developer"
+- Verify the certificate is trusted under **Settings → General → VPN & Device Management**.
+- If 7 days have passed, re-install directly over the existing app using the Desktop Companion or SideStore (do **not** uninstall).
+
+### Verifying Package Integrity (`SHA256SUMS.txt`)
+
+**macOS**:
+```bash
+shasum -a 256 armbridge-compat-macos-universal-*.pkg
+```
+
+**Windows (PowerShell)**:
+```powershell
+Get-FileHash .\armbridge-compat-windows-x64-setup-*.exe -Algorithm SHA256
+```
+
+---
+
+## License & Notice
+
+- Built on [Slashplayed](https://github.com/paulstraw/slashplayed) (`MIT License`, `Copyright (c) 2026 Straw Dynamics`). Full third-party notices and license texts are bundled inside every release package.
+- ArmBridge does **not** include, host, or distribute any copyrighted game clients, game data files, or proprietary third-party SDKs. Users must supply and run their own legally owned software on their own devices.
