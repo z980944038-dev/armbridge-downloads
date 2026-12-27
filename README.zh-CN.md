@@ -4,7 +4,7 @@
 
 **ArmBridge** 是基于 MIT 开源项目 [Slashplayed](https://github.com/paulstraw/slashplayed)（`Copyright (c) 2026 Straw Dynamics`）构建的跨平台 iOS / iPadOS 兼容层与移动端触控适配工具。
 
-> **[下载最新版本（`v1.10.0-cn.42`）→](https://github.com/z980944038-dev/armbridge-downloads/releases/latest)**
+> **[下载最新版本（`v1.10.0-cn.43`）→](https://github.com/z980944038-dev/armbridge-downloads/releases/latest)**
 
 ---
 
