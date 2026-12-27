@@ -4,7 +4,7 @@
 
 **ArmBridge** 是基于 MIT 开源项目 [Slashplayed](https://github.com/paulstraw/slashplayed)（`Copyright (c) 2026 Straw Dynamics`）构建的跨平台 iOS / iPadOS 兼容层与移动端触控适配工具。
 
-> **[下载最新版本（`v1.10.0-cn.40`）→](https://github.com/z980944038-dev/armbridge-downloads/releases/latest)**
+> **[下载最新版本（`v1.10.0-cn.41`）→](https://github.com/z980944038-dev/armbridge-downloads/releases/latest)**
 
 ---
 
@@ -14,18 +14,19 @@
 
 | 适用平台 | 文件名 | 说明 |
 | --- | --- | --- |
-| **macOS（Apple Silicon & Intel）** | `armbridge-compat-macos-universal-<版本>.pkg` | 通用安装包（`arm64` + `x86_64`），支持 macOS 13+，内置手机安装资源，自动完成签名、配对与 DDI 镜像挂载，无需安装 Xcode。 |
-| **Windows（64 位）** | `armbridge-compat-windows-x64-setup-<版本>.exe` | 支持 Windows 10/11 64 位，内置手机安装资源，自动完成签名、配对与 DDI 镜像挂载。 |
-| **iOS / iPadOS（独立自签包）** | `armbridge-compat-ios-selfsign-<版本>.ipa` | 统一独立自签 `.ipa`，适用于 SideStore、AltStore、Sideloadly 或个人证书签名工具。 |
+| **macOS（Apple Silicon & Intel）** | `armbridge-compat-macos-universal-<版本>.pkg` | 通用安装包（`arm64` + `x86_64`），支持 macOS 13+，无需 Xcode。个人免费账号自动使用 **WireGuard**；付费开发者账号自动签入内置 **ArmBridge VPN**（免装第三方回环，如被苹果拒绝则自动平滑回退 WireGuard）。 |
+| **Windows（64 位）** | `armbridge-compat-windows-x64-setup-<版本>.exe` | 支持 Windows 10/11 64 位（随对应版本同步发布），同样支持个人免费 / 付费账号自动分流签名、配对与 DDI 挂载。 |
+| **iOS / iPadOS（默认自签包 · 个人免费 / WireGuard）** | `armbridge-compat-ios-selfsign-<版本>.ipa` | **默认独立自签 `.ipa`**，适用于 SideStore、AltStore、Sideloadly 及个人免费 Apple ID（仅占 2 个 App ID，使用 **WireGuard** 本机回环）。 |
+| **iOS / iPadOS（可选付费证书包 · 内置 VPN）** | `armbridge-compat-ios-paid-vpn-<版本>.ipa` | **可选独立自签 `.ipa`**，适用于含 `packet-tunnel-provider` 权限的付费开发者/个人证书（占 3 个 App ID），内置 **ArmBridge VPN**（免装 WireGuard），亦可在设置内随时切回 WireGuard。 |
 | **校验文件** | `SHA256SUMS.txt` | 各安装包官方 SHA-256 校验值。 |
 
 ---
 
 ## 安装前准备（iPhone / iPad 必做）
 
-1. **安装 `WireGuard`（App Store 免费）**
-   - 从 `v1.10.0-cn.38` 起全面改用 **WireGuard 本机回环**（已移除旧版 `LocalDevVPN` 依赖），用于无线 JIT 与本机配对。
-   - 在 ArmBridge 内进入 **设置 → JIT → WireGuard 本机回环**，点击「一键发送到 WireGuard」（或导出 `ArmBridge.conf`）导入隧道并开启。
+1. **准备本机回环（个人免费默认 `WireGuard`；付费账号可选内置 `ArmBridge VPN`）**
+   - **个人免费账号（默认）**：从 App Store 免费安装 **`WireGuard`**。在 ArmBridge 内进入 **设置 → JIT → WireGuard 本机回环**，点击「发送到 WireGuard」（或导出 `ArmBridge.conf`）导入隧道并开启。
+   - **付费开发者账号（可选内置 VPN）**：自 `v1.10.0-cn.41` 起，使用付费开发者账号通过桌面端安装（或用带 Network Extension 权限的付费个人证书签名 `armbridge-compat-ios-paid-vpn-<版本>.ipa`）时，会自动启用内置 **ArmBridge VPN**（`SPTunnel.appex`），无需安装第三方 WireGuard；亦可在设置中自由切换内置 VPN 或 WireGuard。
    - **注意**：如国区 App Store 搜不到 `WireGuard`，请在手机打开 **App Store → 右上角头像 → 底部「退出登录」**（**切勿在系统设置里退出 iCloud**），临时登录美区 / 港区 / 日区 / 台区等非国区 Apple ID 免费下载，下完即可切回原商店账号。
 2. **开启「开发者模式」**
    - 在手机打开 **设置 → 隐私与安全性 → 开发者模式**，打开开关并按提示重启手机，重启后确认开启。
@@ -34,7 +35,7 @@
 
 ## 安装教程
 
-### 方式一：电脑端一键安装（推荐，macOS / Windows）
+### 方式一：电脑端桌面安装工具（推荐，macOS / Windows）
 
 全程无需安装 Xcode。
 
@@ -46,7 +47,9 @@
 
 ### 方式二：独立自签 `.ipa` 安装（SideStore / AltStore / Sideloadly / 个人证书）
 
-从 **[Releases 页面](https://github.com/z980944038-dev/armbridge-downloads/releases/latest)** 下载 `armbridge-compat-ios-selfsign-<版本>.ipa`：
+前往 **[Releases 页面](https://github.com/z980944038-dev/armbridge-downloads/releases/latest)** 按证书类型下载：
+- **个人免费账号（默认）**：下载 `armbridge-compat-ios-selfsign-<版本>.ipa`（2 个 App ID，使用 WireGuard 回环）。
+- **付费个人证书（可选内置 VPN）**：下载 `armbridge-compat-ios-paid-vpn-<版本>.ipa`（3 个 App ID，需证书包含 `packet-tunnel-provider` 权限，内置 ArmBridge VPN 免装 WireGuard，支持在设置内切换）。
 
 - **内置无线 JIT（默认）**：签名时保留 `PlugIns/SPJitHelper.appex`（免费账号需占用 2 个 App ID，个人/付费证书无此限制）。首次完成配对后，游玩前开启 **WireGuard** 本机回环隧道（`ArmBridge.conf`）即可直接启动。
 - **外置 JIT 模式（单 App ID / StikDebug / SideStore）**：若签名工具剥离了 `PlugIns/`（单 App ID 免费签名），ArmBridge 会自动切换为外置 JIT 模式；你也可在 App 内「设置」随时手动切换，然后搭配 **`WireGuard` + `StikDebug`** 启动。
@@ -69,7 +72,7 @@
 5. **触屏助手、法系地面指向施法与轻量插件**：
    - 内置 **`SPMobileUI`** 提供全版本移动端触控按键、**法系地面指向施法**（点击任意地面指向技能后自动切入拖/点地面精准瞄准模式，内置一键「脚下施放」与「× 取消」，期间左手摇杆可照常走位，且支持在助手设置中开启「技能键直拖瞄准」轮盘模式）、放大防遮挡背包，以及飞行地图与各类 NPC 交互面板自适应放大。
    - **桌面 OpenGL 转 Metal 与 ARPG 触控**：内置通用桌面 OpenGL-to-Metal 渲染兼容层与 ARPG 触控预设。
-   - **轻量插件一键安装**：可在 App 内 **设置 → 插件** 的「手机端精选轻量插件」栏中，直接从原作者官方 GitHub 一键安装与更新 `Dialogue UI`（全版本）和 `Waypoint UI`（正式服 / 时光服）。
+   - **轻量插件快速获取**：可在 App 内 **设置 → 插件** 的「手机端精选轻量插件」栏中，直接从原作者官方 GitHub 获取与更新 `Dialogue UI`（全版本）和 `Waypoint UI`（正式服 / 时光服）。
 
 ---
 

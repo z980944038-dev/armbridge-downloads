@@ -4,7 +4,7 @@
 
 **ArmBridge** is a cross-platform iOS / iPadOS compatibility layer and mobile touch adaptation toolkit built on the MIT-licensed [Slashplayed](https://github.com/paulstraw/slashplayed) project (`Copyright (c) 2026 Straw Dynamics`).
 
-> **[Download Latest Release (`v1.10.0-cn.40`) →](https://github.com/z980944038-dev/armbridge-downloads/releases/latest)**
+> **[Download Latest Release (`v1.10.0-cn.41`) →](https://github.com/z980944038-dev/armbridge-downloads/releases/latest)**
 
 ---
 
@@ -14,9 +14,10 @@ Every release ships all three platform packages built from the same sealed iOS d
 
 | Platform | File | Notes |
 | --- | --- | --- |
-| **macOS (Apple Silicon & Intel)** | `armbridge-compat-macos-universal-<version>.pkg` | Universal installer (`arm64` + `x86_64`), macOS 13+. Includes embedded iOS kit, automatic signing, pairing, and DDI setup. No Xcode required. |
-| **Windows (64-bit)** | `armbridge-compat-windows-x64-setup-<version>.exe` | Windows 10/11 x64 installer. Includes embedded iOS kit, automatic signing, pairing, and DDI setup. |
-| **iOS / iPadOS (Standalone IPA)** | `armbridge-compat-ios-selfsign-<version>.ipa` | Unified self-signing `.ipa` for SideStore, AltStore, Sideloadly, or personal signing certificates. |
+| **macOS (Apple Silicon & Intel)** | `armbridge-compat-macos-universal-<version>.pkg` | Universal installer (`arm64` + `x86_64`), macOS 13+. Automatically uses **WireGuard** on free Personal Apple IDs and enables the optional built-in **ArmBridge VPN** (`SPTunnel.appex`, no WireGuard needed) on paid Apple Developer teams. No Xcode required. |
+| **Windows (64-bit)** | `armbridge-compat-windows-x64-setup-<version>.exe` | Windows 10/11 x64 installer (when published for a release). Same automatic free/paid signing, pairing, and DDI setup. |
+| **iOS / iPadOS (Default Self-Sign IPA — Free / WireGuard)** | `armbridge-compat-ios-selfsign-<version>.ipa` | **Default standalone `.ipa`** for SideStore, AltStore, Sideloadly, or free Apple IDs (2 App IDs, uses **WireGuard** loopback). |
+| **iOS / iPadOS (Optional Paid-Cert IPA — Built-in VPN)** | `armbridge-compat-ios-paid-vpn-<version>.ipa` | **Optional standalone `.ipa`** for paid Apple Developer / personal certificates with `packet-tunnel-provider` entitlement. Bundles **ArmBridge VPN** (`SPTunnel.appex`) so no third-party WireGuard app is required; you can still switch back to WireGuard anytime in Settings. |
 | **Checksums** | `SHA256SUMS.txt` | SHA-256 verification hashes for all release packages. |
 
 ---
@@ -25,10 +26,9 @@ Every release ships all three platform packages built from the same sealed iOS d
 
 Complete these two steps on your iPhone or iPad before installing:
 
-1. **Install `WireGuard` (Free on the App Store)**
-   - Required for wireless JIT loopback and on-device pairing (replaces `LocalDevVPN` starting in `v1.10.0-cn.38`).
-   - Open the App Store, search for **`WireGuard`**, and install it.
-   - Inside ArmBridge (**Settings → JIT → WireGuard Loopback**), tap **Send to WireGuard** (or export `ArmBridge.conf`), import the tunnel in WireGuard, and turn it on before launching containers.
+1. **Install `WireGuard` (Required for Free Apple IDs; Optional for Paid Developer Teams)**
+   - **Free Personal Apple IDs (Default)**: Install free **`WireGuard`** from the App Store. Inside ArmBridge (**Settings → JIT → WireGuard Loopback**), tap **Send to WireGuard** (or export `ArmBridge.conf`), import the tunnel in WireGuard, and turn it on before launching containers.
+   - **Paid Apple Developer Teams (Optional Built-in VPN)**: Starting in `v1.10.0-cn.41`, when installed via the Desktop Companion with a paid Apple Developer account (or signed using `armbridge-compat-ios-paid-vpn-<version>.ipa`), ArmBridge embeds its own **ArmBridge VPN** loopback tunnel (`SPTunnel.appex`) — no third-party WireGuard app is required, and you can switch between Built-in VPN and WireGuard anytime in Settings.
    - *Note for Mainland China App Store accounts*: If `WireGuard` is not listed in your storefront, sign out of the **App Store only** (App Store → top-right avatar → Sign Out — **never** sign out of iCloud in Settings) and temporarily sign in with a US / HK / JP / KR App Store account to download it.
 2. **Enable Developer Mode**
    - Connect your iPhone / iPad to your computer once (or wait until the first app install completes), then open **Settings → Privacy & Security → Developer Mode**.
@@ -51,7 +51,9 @@ No Xcode or manual pairing tools needed.
 
 ### Option B: Standalone Self-Signed `.ipa` (SideStore / AltStore / Sideloadly / Personal Cert)
 
-Download `armbridge-compat-ios-selfsign-<version>.ipa` from **[Releases](https://github.com/z980944038-dev/armbridge-downloads/releases/latest)**.
+Download from **[Releases](https://github.com/z980944038-dev/armbridge-downloads/releases/latest)**:
+- **Free Apple ID / Default**: `armbridge-compat-ios-selfsign-<version>.ipa` (2 App IDs, WireGuard loopback).
+- **Paid Personal Cert (Optional Built-in VPN)**: `armbridge-compat-ios-paid-vpn-<version>.ipa` (3 App IDs, requires `com.apple.developer.networking.networkextension` `packet-tunnel-provider`; includes built-in **ArmBridge VPN** with WireGuard toggle in Settings).
 
 - **Built-in Wireless JIT (Default)**
   - Keep `PlugIns/SPJitHelper.appex` intact when signing (uses 2 App IDs on a free Apple ID, or any paid/personal certificate).
