@@ -4,7 +4,7 @@
 
 **ArmBridge** is a cross-platform iOS / iPadOS compatibility layer and mobile touch adaptation toolkit built on the MIT-licensed [Slashplayed](https://github.com/paulstraw/slashplayed) project (`Copyright (c) 2026 Straw Dynamics`).
 
-> **[Download Latest Release (`v1.10.0-cn.38`) →](https://github.com/z980944038-dev/armbridge-downloads/releases/latest)**
+> **[Download Latest Release (`v1.10.0-cn.39`) →](https://github.com/z980944038-dev/armbridge-downloads/releases/latest)**
 
 ---
 
