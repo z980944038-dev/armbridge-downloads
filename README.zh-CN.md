@@ -4,7 +4,7 @@
 
 **ArmBridge** 是基于 MIT 开源项目 [Slashplayed](https://github.com/paulstraw/slashplayed)（`Copyright (c) 2026 Straw Dynamics`）构建的跨平台 iOS / iPadOS 兼容层与移动端触控适配工具。
 
-> **[下载最新版本（`v1.10.0-cn.37`）→](https://github.com/z980944038-dev/armbridge-downloads/releases/latest)**
+> **[下载最新版本（`v1.10.0-cn.38`）→](https://github.com/z980944038-dev/armbridge-downloads/releases/latest)**
 
 ---
 
@@ -23,9 +23,10 @@
 
 ## 安装前准备（iPhone / iPad 必做）
 
-1. **安装 `LocalDevVPN`（App Store 免费）**
-   - 无线 JIT 与本机配对必需工具。
-   - **注意**：中国大陆区 App Store 无法搜到 `LocalDevVPN`。请在手机打开 **App Store → 右上角头像 → 底部「退出登录」**（**切勿在系统设置里退出 iCloud**），临时登录美区 / 港区 / 日区 / 台区等非国区 Apple ID 搜索并免费下载 **`LocalDevVPN`**，下完可切回原商店账号。
+1. **安装 `WireGuard`（App Store 免费）**
+   - 从 `v1.10.0-cn.38` 起全面改用 **WireGuard 本机回环**（已移除旧版 `LocalDevVPN` 依赖），用于无线 JIT 与本机配对。
+   - 在 ArmBridge 内进入 **设置 → JIT → WireGuard 本机回环**，点击「一键发送到 WireGuard」（或导出 `ArmBridge.conf`）导入隧道并开启。
+   - **注意**：如国区 App Store 搜不到 `WireGuard`，请在手机打开 **App Store → 右上角头像 → 底部「退出登录」**（**切勿在系统设置里退出 iCloud**），临时登录美区 / 港区 / 日区 / 台区等非国区 Apple ID 免费下载，下完即可切回原商店账号。
 2. **开启「开发者模式」**
    - 在手机打开 **设置 → 隐私与安全性 → 开发者模式**，打开开关并按提示重启手机，重启后确认开启。
 
@@ -47,15 +48,17 @@
 
 从 **[Releases 页面](https://github.com/z980944038-dev/armbridge-downloads/releases/latest)** 下载 `armbridge-compat-ios-selfsign-<版本>.ipa`：
 
-- **内置无线 JIT（默认）**：签名时保留 `PlugIns/SPJitHelper.appex`（免费账号需占用 2 个 App ID，个人/付费证书无此限制）。首次完成配对后，游玩前打开 `LocalDevVPN` 即可直接启动。
-- **外置 JIT 模式（单 App ID / StikDebug / SideStore）**：若签名工具剥离了 `PlugIns/`（单 App ID 免费签名），ArmBridge 会自动切换为外置 JIT 模式；你也可在 App 内「设置」随时手动切换，然后搭配 **`LocalDevVPN` + `StikDebug`** 启动。
+- **内置无线 JIT（默认）**：签名时保留 `PlugIns/SPJitHelper.appex`（免费账号需占用 2 个 App ID，个人/付费证书无此限制）。首次完成配对后，游玩前开启 **WireGuard** 本机回环隧道（`ArmBridge.conf`）即可直接启动。
+- **外置 JIT 模式（单 App ID / StikDebug / SideStore）**：若签名工具剥离了 `PlugIns/`（单 App ID 免费签名），ArmBridge 会自动切换为外置 JIT 模式；你也可在 App 内「设置」随时手动切换，然后搭配 **`WireGuard` + `StikDebug`** 启动。
 
 ---
 
 ## 首次启动与日常使用
 
-1. **开启 `LocalDevVPN`**：每次进游戏前先打开 `LocalDevVPN` 并点击连接（无线 JIT 必需）。
-2. **首次加载客户端资源**：首次冷启动会拉取官方客户端元数据与索引文件，请保持在前台耐心等待（下载期间屏幕会自动保持常亮）。
+1. **开启 `WireGuard` 本机回环**：导入 ArmBridge 生成的 `ArmBridge.conf` 后，每次进游戏前先在 WireGuard 中开启该隧道（无线 JIT 必需）。
+2. **多线程资源预下载与首次启动**：
+   - 在「获取源」已安装容器卡片上，可直接点击 **「预下载核心包」** 或 **「完整包」**（8 路并发 + 相邻块合并，实时显示 `GB` 与 `MB/s`，自动跳过已缓存数据，支持随时暂停无损续传），大幅缩短首次进图等待时间。
+   - 首次冷启动期间，加载遮罩会实时显示已缓存数据量，并在连续稳定出帧后才自动撤除（下载期间自动保持屏幕常亮）。
 3. **免费账号 7 天续签**：
    - 免费 Apple ID 签名有效期为 7 天。
    - 在 App 内保持 Apple 续签令牌有效即可自动续签，也可连接电脑覆盖安装或通过 SideStore 刷新。
@@ -63,8 +66,9 @@
 4. **每日免费时长与激活**：
    - 每日免费时长按北京时间 `00:00` 自动重置。
    - 可在 App 内 **设置 → 授权与激活** 查看当前剩余时长或输入激活码。
-5. **触屏助手与轻量插件**：
-   - 内置 **`SPMobileUI`** 提供移动端触控按键、放大防遮挡背包（按住标题栏拖动、双击复位、长按物品=右键），以及 **飞行地图居中放大（最高 `1.36x`）与商人/任务/对话/训练师/邮箱/银行/交易/拾取/角色/法术书/天赋/拍卖行/确认弹窗等界面联动触控放大**（可在游戏内助手菜单开关）。
+5. **触屏助手、法系地面指向施法与轻量插件**：
+   - 内置 **`SPMobileUI`** 提供全版本移动端触控按键、**法系地面指向施法**（点击任意地面指向技能后自动切入拖/点地面精准瞄准模式，内置一键「脚下施放」与「× 取消」，期间左手摇杆可照常走位，且支持在助手设置中开启「技能键直拖瞄准」轮盘模式）、放大防遮挡背包，以及飞行地图与各类 NPC 交互面板自适应放大。
+   - **桌面 OpenGL 转 Metal 与 ARPG 触控**：内置通用桌面 OpenGL-to-Metal 渲染兼容层与 ARPG 触控预设。
    - **轻量插件一键安装**：可在 App 内 **设置 → 插件** 的「手机端精选轻量插件」栏中，直接从原作者官方 GitHub 一键安装与更新 `Dialogue UI`（全版本）和 `Waypoint UI`（正式服 / 时光服）。
 
 ---

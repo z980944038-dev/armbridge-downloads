@@ -4,7 +4,7 @@
 
 **ArmBridge** is a cross-platform iOS / iPadOS compatibility layer and mobile touch adaptation toolkit built on the MIT-licensed [Slashplayed](https://github.com/paulstraw/slashplayed) project (`Copyright (c) 2026 Straw Dynamics`).
 
-> **[Download Latest Release (`v1.10.0-cn.37`) →](https://github.com/z980944038-dev/armbridge-downloads/releases/latest)**
+> **[Download Latest Release (`v1.10.0-cn.38`) →](https://github.com/z980944038-dev/armbridge-downloads/releases/latest)**
 
 ---
 
@@ -25,10 +25,11 @@ Every release ships all three platform packages built from the same sealed iOS d
 
 Complete these two steps on your iPhone or iPad before installing:
 
-1. **Install `LocalDevVPN` (Free on the App Store)**
-   - Required for wireless JIT and on-device pairing.
-   - Open the App Store, search for **`LocalDevVPN`**, and install it.
-   - *Note for Mainland China App Store accounts*: `LocalDevVPN` is not listed in the Mainland China storefront. Sign out of the **App Store only** (App Store → top-right avatar → Sign Out — **never** sign out of iCloud in Settings) and temporarily sign in with a US / HK / JP / KR App Store account to download it.
+1. **Install `WireGuard` (Free on the App Store)**
+   - Required for wireless JIT loopback and on-device pairing (replaces `LocalDevVPN` starting in `v1.10.0-cn.38`).
+   - Open the App Store, search for **`WireGuard`**, and install it.
+   - Inside ArmBridge (**Settings → JIT → WireGuard Loopback**), tap **Send to WireGuard** (or export `ArmBridge.conf`), import the tunnel in WireGuard, and turn it on before launching containers.
+   - *Note for Mainland China App Store accounts*: If `WireGuard` is not listed in your storefront, sign out of the **App Store only** (App Store → top-right avatar → Sign Out — **never** sign out of iCloud in Settings) and temporarily sign in with a US / HK / JP / KR App Store account to download it.
 2. **Enable Developer Mode**
    - Connect your iPhone / iPad to your computer once (or wait until the first app install completes), then open **Settings → Privacy & Security → Developer Mode**.
    - Toggle **Developer Mode** on, confirm the reboot prompt, and tap **Turn On** after restarting.
@@ -54,19 +55,20 @@ Download `armbridge-compat-ios-selfsign-<version>.ipa` from **[Releases](https:/
 
 - **Built-in Wireless JIT (Default)**
   - Keep `PlugIns/SPJitHelper.appex` intact when signing (uses 2 App IDs on a free Apple ID, or any paid/personal certificate).
-  - Pair once (via the desktop companion or iOS 27+ on-device pairing) and turn on **LocalDevVPN** before launching.
+  - Pair once (via the desktop companion or iOS 27+ on-device pairing) and turn on the **WireGuard** loopback tunnel (`ArmBridge.conf`) before launching.
 - **External JIT Mode (Single App ID / StikDebug / SideStore)**
   - If your signing tool strips `PlugIns/` (1-App-ID free signing), ArmBridge automatically falls back to **External JIT** mode. You can also toggle **External JIT** manually inside ArmBridge Settings at any time.
-  - Enable **LocalDevVPN**, attach JIT with **StikDebug**, and launch ArmBridge.
+  - Enable the **WireGuard** loopback tunnel, attach JIT with **StikDebug**, and launch ArmBridge.
 
 ---
 
 ## First Launch & Daily Usage
 
-1. **Enable `LocalDevVPN`**
-   - Open `LocalDevVPN` and tap **Connect** before starting a session (required for wireless JIT).
-2. **First-Time Client Setup**
-   - On first launch, ArmBridge downloads official client metadata and encoding indexes. Keep the app in the foreground until finished (screen auto-lock is paused automatically during download).
+1. **Enable the `WireGuard` Loopback Tunnel**
+   - Import `ArmBridge.conf` from ArmBridge Settings into **WireGuard** and toggle it **On** before starting a session (required for wireless JIT).
+2. **First-Time Client Setup & Multi-Threaded Pre-Download**
+   - On installed container cards under **Sources**, you can optionally tap **Core Pack** or **Full Pack** to pre-download assets in parallel (8 concurrent connections with live GB & MB/s speed, instant pause/resume, and automatic skip of already-cached volumes) before launching.
+   - During cold launch, ArmBridge keeps the loading screen up with live cached-volume progress until sustained frames begin rendering (screen auto-lock is paused automatically).
 3. **7-Day Certificate Renewal (Free Apple IDs)**
    - Free Apple ID signatures expire after 7 days.
    - To keep your app running without a computer, enable on-device renewal in ArmBridge Settings while your Apple token is active — or simply re-run the Desktop Companion / SideStore refresh **over the existing app**.
@@ -74,8 +76,9 @@ Download `armbridge-compat-ios-selfsign-<version>.ipa` from **[Releases](https:/
 4. **Usage Quota & Activation**
    - Free daily usage resets automatically at `00:00` (UTC+8).
    - Check remaining daily time or enter an activation code in **Settings → Authorization & Activation**.
-5. **Touch Controls, Enlarged UI & Recommended Addons**
-   - **Built-in `SPMobileUI`**: Provides mobile touch controls, enlarged auto-docked bags (drag title bar to move, double-tap title bar to reset, long-press items for right-click), and **enlarged Flight Map (`1.36x` centered) + NPC / Merchant / Quest / Mail / Bank / Loot / Talent / Dialog panels** (toggleable in the in-game Helper menu).
+5. **Touch Controls, Caster Ground Aiming & Recommended Addons**
+   - **Built-in `SPMobileUI`**: Provides mobile touch controls, **ground-targeted caster aiming** (tapping any ground-targeted AoE spell automatically activates tap/drag ground aiming with **At Self** and **Cancel** controls while keeping left-joystick movement live, plus optional instant MOBA wheel drag-to-aim in Helper settings), enlarged auto-docked bags (drag title bar to move, double-tap to reset, long-press items for right-click), and enlarged Flight Map / NPC / Quest / Mail / Bank / Talent panels.
+   - **Desktop OpenGL-to-Metal & ARPG Overlay**: Includes a generic Desktop OpenGL-to-Metal translation layer and dedicated ARPG touch controls.
    - **One-Tap Mobile Addons**: Open **Settings → Addons** inside ArmBridge to install lightweight mobile-friendly addons (`Dialogue UI` for all editions, `Waypoint UI` for Retail & Forever) directly from their authors' official GitHub releases.
 
 ---
