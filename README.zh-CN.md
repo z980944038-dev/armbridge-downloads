@@ -4,7 +4,7 @@
 
 **ArmBridge** 是基于 MIT 开源项目 [Slashplayed](https://github.com/paulstraw/slashplayed)（`Copyright (c) 2026 Straw Dynamics`）构建的跨平台 iOS / iPadOS 兼容层与移动端触控适配工具。
 
-> **[下载最新版本（`v1.10.0-cn.43`）→](https://github.com/z980944038-dev/armbridge-downloads/releases/latest)**
+> **[下载最新版本（`v1.10.0-cn.44`）→](https://github.com/z980944038-dev/armbridge-downloads/releases/latest)**
 
 ---
 
@@ -14,20 +14,20 @@
 
 | 适用平台 | 文件名 | 说明 |
 | --- | --- | --- |
-| **macOS（Apple Silicon & Intel）** | `armbridge-compat-macos-universal-<版本>.pkg` | 通用安装包（`arm64` + `x86_64`），支持 macOS 13+，无需 Xcode。个人免费账号自动使用 **WireGuard**；付费开发者账号自动签入内置 **ArmBridge VPN**（免装第三方回环，如被苹果拒绝则自动平滑回退 WireGuard）。 |
+| **macOS（Apple Silicon & Intel）** | `armbridge-compat-macos-universal-<版本>.pkg` | 通用安装包（`arm64` + `x86_64`），支持 macOS 13+，无需 Xcode。个人免费账号自动使用 **Clash Mi** 本机回环；付费开发者账号自动签入内置 **ArmBridge VPN**（免装第三方回环，如被苹果拒绝则自动平滑回退 Clash Mi）。 |
 | **Windows（64 位）** | `armbridge-compat-windows-x64-setup-<版本>.exe` | 支持 Windows 10/11 64 位（随对应版本同步发布），同样支持个人免费 / 付费账号自动分流签名、配对与 DDI 挂载。 |
-| **iOS / iPadOS（默认自签包 · 个人免费 / WireGuard）** | `armbridge-compat-ios-selfsign-<版本>.ipa` | **默认独立自签 `.ipa`**，适用于 SideStore、AltStore、Sideloadly 及个人免费 Apple ID（仅占 2 个 App ID，使用 **WireGuard** 本机回环）。 |
-| **iOS / iPadOS（可选付费证书包 · 内置 VPN）** | `armbridge-compat-ios-paid-vpn-<版本>.ipa` | **可选独立自签 `.ipa`**，适用于含 `packet-tunnel-provider` 权限的付费开发者/个人证书（占 3 个 App ID），内置 **ArmBridge VPN**（免装 WireGuard），亦可在设置内随时切回 WireGuard。 |
+| **iOS / iPadOS（默认自签包 · 个人免费 / Clash Mi）** | `armbridge-compat-ios-selfsign-<版本>.ipa` | **默认独立自签 `.ipa`**，适用于 SideStore、AltStore、Sideloadly 及个人免费 Apple ID（仅占 2 个 App ID，内置 **Clash Mi** 一键导入回环，支持 Wi-Fi 与纯 4G/5G 蜂窝数据启动）。 |
+| **iOS / iPadOS（可选付费证书包 · 内置 VPN）** | `armbridge-compat-ios-paid-vpn-<版本>.ipa` | **可选独立自签 `.ipa`**，适用于含 `packet-tunnel-provider` 权限的付费开发者/个人证书（占 3 个 App ID），内置 **ArmBridge VPN**（免装第三方 App），亦可在设置内随时切回 Clash Mi。 |
 | **校验文件** | `SHA256SUMS.txt` | 各安装包官方 SHA-256 校验值。 |
 
 ---
 
 ## 安装前准备（iPhone / iPad 必做）
 
-1. **准备本机回环（个人免费默认 `WireGuard`；付费账号可选内置 `ArmBridge VPN`）**
-   - **个人免费账号（默认）**：从 App Store 免费安装 **`WireGuard`**。在 ArmBridge 内进入 **设置 → JIT → WireGuard 本机回环**，点击「发送到 WireGuard」（或导出 `ArmBridge.conf`）导入隧道并开启。
-   - **付费开发者账号（可选内置 VPN）**：自 `v1.10.0-cn.41` 起，使用付费开发者账号通过桌面端安装（或用带 Network Extension 权限的付费个人证书签名 `armbridge-compat-ios-paid-vpn-<版本>.ipa`）时，会自动启用内置 **ArmBridge VPN**（`SPTunnel.appex`），无需安装第三方 WireGuard；亦可在设置中自由切换内置 VPN 或 WireGuard。
-   - **注意**：如国区 App Store 搜不到 `WireGuard`，请在手机打开 **App Store → 右上角头像 → 底部「退出登录」**（**切勿在系统设置里退出 iCloud**），临时登录美区 / 港区 / 日区 / 台区等非国区 Apple ID 免费下载，下完即可切回原商店账号。
+1. **准备本机回环（个人免费默认 `Clash Mi`；付费账号可选内置 `ArmBridge VPN`）**
+   - **个人免费账号（默认）**：从 App Store 免费安装 **`Clash Mi`**。在 ArmBridge 内进入 **设置 → 兼容引擎与连接**（或首次启动等待页），点 **「一键导入到 Clash Mi」**（保持「不覆写 / No Overwrite」点保存），在 Clash Mi 首页点连接即可。零密钥、仅回环 `10.7.0.1`、不代理任何游戏流量，支持 Wi-Fi 与纯 4G/5G 蜂窝数据启动。
+   - **付费开发者账号（可选内置 VPN）**：使用付费开发者账号通过桌面端安装（或用带 Network Extension 权限的付费个人证书签名 `armbridge-compat-ios-paid-vpn-<版本>.ipa`）时，会自动启用内置 **ArmBridge VPN**（`SPTunnel.appex`），无需安装第三方 App；亦可在设置中自由切换内置 VPN 或 Clash Mi。
+   - **注意**：如国区 App Store 搜不到 `Clash Mi`，请在手机打开 **App Store → 右上角头像 → 底部「退出登录」**（**切勿在系统设置里退出 iCloud**），临时登录美区 / 港区 / 日区 / 台区等非国区 Apple ID 免费下载，下完即可切回原商店账号。
 2. **开启「开发者模式」**
    - 在手机打开 **设置 → 隐私与安全性 → 开发者模式**，打开开关并按提示重启手机，重启后确认开启。
 
@@ -48,17 +48,17 @@
 ### 方式二：独立自签 `.ipa` 安装（SideStore / AltStore / Sideloadly / 个人证书）
 
 前往 **[Releases 页面](https://github.com/z980944038-dev/armbridge-downloads/releases/latest)** 按证书类型下载：
-- **个人免费账号（默认）**：下载 `armbridge-compat-ios-selfsign-<版本>.ipa`（2 个 App ID，使用 WireGuard 回环）。
-- **付费个人证书（可选内置 VPN）**：下载 `armbridge-compat-ios-paid-vpn-<版本>.ipa`（3 个 App ID，需证书包含 `packet-tunnel-provider` 权限，内置 ArmBridge VPN 免装 WireGuard，支持在设置内切换）。
+- **个人免费账号（默认）**：下载 `armbridge-compat-ios-selfsign-<版本>.ipa`（2 个 App ID，使用 Clash Mi 一键回环）。
+- **付费个人证书（可选内置 VPN）**：下载 `armbridge-compat-ios-paid-vpn-<版本>.ipa`（3 个 App ID，需证书包含 `packet-tunnel-provider` 权限，内置 ArmBridge VPN 免装第三方 App，支持在设置内切换）。
 
-- **内置无线 JIT（默认）**：签名时保留 `PlugIns/SPJitHelper.appex`（免费账号需占用 2 个 App ID，个人/付费证书无此限制）。首次完成配对后，游玩前开启 **WireGuard** 本机回环隧道（`ArmBridge.conf`）即可直接启动。
-- **外置 JIT 模式（单 App ID / StikDebug / SideStore）**：若签名工具剥离了 `PlugIns/`（单 App ID 免费签名），ArmBridge 会自动切换为外置 JIT 模式；你也可在 App 内「设置」随时手动切换，然后搭配 **`WireGuard` + `StikDebug`** 启动。
+- **内置无线 JIT（默认）**：签名时保留 `PlugIns/SPJitHelper.appex`（免费账号需占用 2 个 App ID，个人/付费证书无此限制）。首次完成配对后，游玩前开启 **Clash Mi** 本机回环配置即可直接启动。
+- **外置 JIT 模式（单 App ID / StikDebug / SideStore）**：若签名工具剥离了 `PlugIns/`（单 App ID 免费签名），ArmBridge 会自动切换为外置 JIT 模式；你也可在 App 内「设置」随时手动切换，然后搭配 **`Clash Mi` + `StikDebug`** 启动。
 
 ---
 
 ## 首次启动与日常使用
 
-1. **开启 `WireGuard` 本机回环**：导入 ArmBridge 生成的 `ArmBridge.conf` 后，每次进游戏前先在 WireGuard 中开启该隧道（无线 JIT 必需）。
+1. **开启 `Clash Mi` 本机回环（支持 Wi-Fi 与纯 4G/5G 蜂窝）**：在 ArmBridge 内点击「一键导入到 Clash Mi」（保持不覆写保存）并开启连接即可。纯 4G/5G 蜂窝外出游玩时，按界面提示短暂开启「飞行模式」约 5 秒，看到 **「JIT 已就绪，请开启蜂窝数据」** 提示后立即关闭飞行模式，网络恢复即自动进入游戏。
 2. **多线程资源预下载与首次启动**：
    - 在「获取源」已安装容器卡片上，可直接点击 **「预下载核心包」** 或 **「完整包」**（8 路并发 + 相邻块合并，实时显示 `GB` 与 `MB/s`，自动跳过已缓存数据，支持随时暂停无损续传），大幅缩短首次进图等待时间。
    - 首次冷启动期间，加载遮罩会实时显示已缓存数据量，并在连续稳定出帧后才自动撤除（下载期间自动保持屏幕常亮）。

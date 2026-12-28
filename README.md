@@ -4,7 +4,7 @@
 
 **ArmBridge** is a cross-platform iOS / iPadOS compatibility layer and mobile touch adaptation toolkit built on the MIT-licensed [Slashplayed](https://github.com/paulstraw/slashplayed) project (`Copyright (c) 2026 Straw Dynamics`).
 
-> **[Download Latest Release (`v1.10.0-cn.43`) →](https://github.com/z980944038-dev/armbridge-downloads/releases/latest)**
+> **[Download Latest Release (`v1.10.0-cn.44`) →](https://github.com/z980944038-dev/armbridge-downloads/releases/latest)**
 
 ---
 
@@ -14,10 +14,10 @@ Every release ships all three platform packages built from the same sealed iOS d
 
 | Platform | File | Notes |
 | --- | --- | --- |
-| **macOS (Apple Silicon & Intel)** | `armbridge-compat-macos-universal-<version>.pkg` | Universal installer (`arm64` + `x86_64`), macOS 13+. Automatically uses **WireGuard** on free Personal Apple IDs and enables the optional built-in **ArmBridge VPN** (`SPTunnel.appex`, no WireGuard needed) on paid Apple Developer teams. No Xcode required. |
+| **macOS (Apple Silicon & Intel)** | `armbridge-compat-macos-universal-<version>.pkg` | Universal installer (`arm64` + `x86_64`), macOS 13+. Automatically uses **Clash Mi** loopback on free Personal Apple IDs and enables the optional built-in **ArmBridge VPN** (`SPTunnel.appex`, no third-party app needed) on paid Apple Developer teams. No Xcode required. |
 | **Windows (64-bit)** | `armbridge-compat-windows-x64-setup-<version>.exe` | Windows 10/11 x64 installer (when published for a release). Same automatic free/paid signing, pairing, and DDI setup. |
-| **iOS / iPadOS (Default Self-Sign IPA — Free / WireGuard)** | `armbridge-compat-ios-selfsign-<version>.ipa` | **Default standalone `.ipa`** for SideStore, AltStore, Sideloadly, or free Apple IDs (2 App IDs, uses **WireGuard** loopback). |
-| **iOS / iPadOS (Optional Paid-Cert IPA — Built-in VPN)** | `armbridge-compat-ios-paid-vpn-<version>.ipa` | **Optional standalone `.ipa`** for paid Apple Developer / personal certificates with `packet-tunnel-provider` entitlement. Bundles **ArmBridge VPN** (`SPTunnel.appex`) so no third-party WireGuard app is required; you can still switch back to WireGuard anytime in Settings. |
+| **iOS / iPadOS (Default Self-Sign IPA — Free / Clash Mi)** | `armbridge-compat-ios-selfsign-<version>.ipa` | **Default standalone `.ipa`** for SideStore, AltStore, Sideloadly, or free Apple IDs (2 App IDs, uses built-in **Clash Mi** one-tap loopback — supports both Wi-Fi and pure 4G/5G cellular). |
+| **iOS / iPadOS (Optional Paid-Cert IPA — Built-in VPN)** | `armbridge-compat-ios-paid-vpn-<version>.ipa` | **Optional standalone `.ipa`** for paid Apple Developer / personal certificates with `packet-tunnel-provider` entitlement. Bundles **ArmBridge VPN** (`SPTunnel.appex`) so no third-party loopback app is required; you can still switch to Clash Mi anytime in Settings. |
 | **Checksums** | `SHA256SUMS.txt` | SHA-256 verification hashes for all release packages. |
 
 ---
@@ -26,10 +26,10 @@ Every release ships all three platform packages built from the same sealed iOS d
 
 Complete these two steps on your iPhone or iPad before installing:
 
-1. **Install `WireGuard` (Required for Free Apple IDs; Optional for Paid Developer Teams)**
-   - **Free Personal Apple IDs (Default)**: Install free **`WireGuard`** from the App Store. Inside ArmBridge (**Settings → JIT → WireGuard Loopback**), tap **Send to WireGuard** (or export `ArmBridge.conf`), import the tunnel in WireGuard, and turn it on before launching containers.
-   - **Paid Apple Developer Teams (Optional Built-in VPN)**: Starting in `v1.10.0-cn.41`, when installed via the Desktop Companion with a paid Apple Developer account (or signed using `armbridge-compat-ios-paid-vpn-<version>.ipa`), ArmBridge embeds its own **ArmBridge VPN** loopback tunnel (`SPTunnel.appex`) — no third-party WireGuard app is required, and you can switch between Built-in VPN and WireGuard anytime in Settings.
-   - *Note for Mainland China App Store accounts*: If `WireGuard` is not listed in your storefront, sign out of the **App Store only** (App Store → top-right avatar → Sign Out — **never** sign out of iCloud in Settings) and temporarily sign in with a US / HK / JP / KR App Store account to download it.
+1. **Install `Clash Mi` (Required for Free Apple IDs; Optional for Paid Developer Teams)**
+   - **Free Personal Apple IDs (Default)**: Install free **`Clash Mi`** from the App Store. Inside ArmBridge (**Settings → Compatibility engine & connection** or the launch wait screen), tap **Import to Clash Mi** (keep *No Overwrite* enabled, save, and tap Connect). Keyless loopback for `10.7.0.1` only — zero game traffic proxying, and supports pure 4G/5G cellular launch via a brief 5-second Airplane Mode toggle.
+   - **Paid Apple Developer Teams (Optional Built-in VPN)**: When installed via the Desktop Companion with a paid Apple Developer account (or signed using `armbridge-compat-ios-paid-vpn-<version>.ipa`), ArmBridge embeds its own **ArmBridge VPN** loopback tunnel (`SPTunnel.appex`) — no third-party Clash Mi app is required, and you can switch between Built-in VPN and Clash Mi anytime in Settings.
+   - *Note for Mainland China App Store accounts*: If `Clash Mi` is not listed in your storefront, sign out of the **App Store only** (App Store → top-right avatar → Sign Out — **never** sign out of iCloud in Settings) and temporarily sign in with a US / HK / JP / KR App Store account to download it.
 2. **Enable Developer Mode**
    - Connect your iPhone / iPad to your computer once (or wait until the first app install completes), then open **Settings → Privacy & Security → Developer Mode**.
    - Toggle **Developer Mode** on, confirm the reboot prompt, and tap **Turn On** after restarting.
@@ -52,22 +52,22 @@ No Xcode or manual pairing tools needed.
 ### Option B: Standalone Self-Signed `.ipa` (SideStore / AltStore / Sideloadly / Personal Cert)
 
 Download from **[Releases](https://github.com/z980944038-dev/armbridge-downloads/releases/latest)**:
-- **Free Apple ID / Default**: `armbridge-compat-ios-selfsign-<version>.ipa` (2 App IDs, WireGuard loopback).
-- **Paid Personal Cert (Optional Built-in VPN)**: `armbridge-compat-ios-paid-vpn-<version>.ipa` (3 App IDs, requires `com.apple.developer.networking.networkextension` `packet-tunnel-provider`; includes built-in **ArmBridge VPN** with WireGuard toggle in Settings).
+- **Free Apple ID / Default**: `armbridge-compat-ios-selfsign-<version>.ipa` (2 App IDs, Clash Mi loopback).
+- **Paid Personal Cert (Optional Built-in VPN)**: `armbridge-compat-ios-paid-vpn-<version>.ipa` (3 App IDs, requires `com.apple.developer.networking.networkextension` `packet-tunnel-provider`; includes built-in **ArmBridge VPN** with Clash Mi toggle in Settings).
 
 - **Built-in Wireless JIT (Default)**
   - Keep `PlugIns/SPJitHelper.appex` intact when signing (uses 2 App IDs on a free Apple ID, or any paid/personal certificate).
-  - Pair once (via the desktop companion or iOS 27+ on-device pairing) and turn on the **WireGuard** loopback tunnel (`ArmBridge.conf`) before launching.
+  - Pair once (via the desktop companion or iOS 27+ on-device pairing) and turn on the **Clash Mi** loopback profile (`Import to Clash Mi`) before launching.
 - **External JIT Mode (Single App ID / StikDebug / SideStore)**
   - If your signing tool strips `PlugIns/` (1-App-ID free signing), ArmBridge automatically falls back to **External JIT** mode. You can also toggle **External JIT** manually inside ArmBridge Settings at any time.
-  - Enable the **WireGuard** loopback tunnel, attach JIT with **StikDebug**, and launch ArmBridge.
+  - Enable the **Clash Mi** loopback profile, attach JIT with **StikDebug**, and launch ArmBridge.
 
 ---
 
 ## First Launch & Daily Usage
 
-1. **Enable the `WireGuard` Loopback Tunnel**
-   - Import `ArmBridge.conf` from ArmBridge Settings into **WireGuard** and toggle it **On** before starting a session (required for wireless JIT).
+1. **Enable the `Clash Mi` Loopback Profile**
+   - Tap **Import to Clash Mi** inside ArmBridge (keep *No Overwrite*, save, and connect) before starting a session. On pure 4G/5G cellular without Wi-Fi, follow the on-screen prompt to toggle **Airplane Mode** ON for ~5 seconds, then turn it OFF when prompted *"JIT Ready — Restore Network"* to play over 4G/5G.
 2. **First-Time Client Setup & Multi-Threaded Pre-Download**
    - On installed container cards under **Sources**, you can optionally tap **Core Pack** or **Full Pack** to pre-download assets in parallel (8 concurrent connections with live GB & MB/s speed, instant pause/resume, and automatic skip of already-cached volumes) before launching.
    - During cold launch, ArmBridge keeps the loading screen up with live cached-volume progress until sustained frames begin rendering (screen auto-lock is paused automatically).
