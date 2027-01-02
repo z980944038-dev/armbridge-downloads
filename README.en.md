@@ -2,7 +2,7 @@
 
 [简体中文](README.md) | **English**
 
-> **[Download Latest Release (`v1.10.0-cn.46`) →](https://github.com/z980944038-dev/armbridge-downloads/releases/latest)**
+> **[Download Latest Release (`v1.10.0-cn.49`) →](https://github.com/z980944038-dev/armbridge-downloads/releases/latest)**
 
 **ArmBridge** is a cross-platform iOS / iPadOS compatibility runtime and PC-free on-device IPA self-signing toolkit built on the MIT-licensed [Slashplayed](https://github.com/paulstraw/slashplayed) project (`Copyright (c) 2026 Straw Dynamics`).
 
@@ -16,10 +16,10 @@ Visit **[Latest Releases](https://github.com/z980944038-dev/armbridge-downloads/
 
 | Platform / Use Case | File | Notes |
 | :--- | :--- | :--- |
-| **Windows 10/11 (64-bit, Recommended)** | `armbridge-compat-windows-x64-setup-1.10.0-cn.46.exe` | One-click desktop installer; automatically handles free/paid signing, pairing, and DDI. |
-| **macOS 13+ (Apple Silicon & Intel)** | `armbridge-compat-macos-universal-1.10.0-cn.46.pkg` | Universal installer (`arm64` + `x86_64`), no Xcode required. |
-| **iOS / iPadOS (Default Free Self-Sign IPA)** | `armbridge-compat-ios-selfsign-1.10.0-cn.46.ipa` | For SideStore / AltStore / Sideloadly / free Apple IDs (2 App IDs, uses **Clash Mi** loopback). |
-| **iOS / iPadOS (Optional Paid-Cert IPA)** | `armbridge-compat-ios-paid-vpn-1.10.0-cn.46.ipa` | For paid Apple Developer / personal certs with `packet-tunnel-provider` (bundles **ArmBridge VPN**, no third-party app needed). |
+| **Windows 10/11 (64-bit, Recommended)** | `armbridge-compat-windows-x64-setup-1.10.0-cn.49.exe` | One-click desktop installer; automatically handles free/paid signing, pairing, and DDI. |
+| **macOS 13+ (Apple Silicon & Intel)** | `armbridge-compat-macos-universal-1.10.0-cn.49.pkg` | Universal installer (`arm64` + `x86_64`), no Xcode required. |
+| **iOS / iPadOS (Default Free Self-Sign IPA)** | `armbridge-compat-ios-selfsign-1.10.0-cn.49.ipa` | For SideStore / AltStore / Sideloadly / free Apple IDs (2 App IDs, uses **Clash Mi** loopback). |
+| **iOS / iPadOS (Optional Paid-Cert IPA)** | `armbridge-compat-ios-paid-vpn-1.10.0-cn.49.ipa` | For paid Apple Developer / personal certs with `packet-tunnel-provider` (bundles **ArmBridge VPN**, no third-party app needed). |
 | **Checksums** | `SHA256SUMS.txt` | Official SHA-256 verification hashes for all release packages. |
 
 ---

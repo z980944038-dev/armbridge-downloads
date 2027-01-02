@@ -2,9 +2,9 @@
 
 **简体中文** | [English](README.en.md)
 
-> **[点击下载最新版本 `v1.10.0-cn.46` →](https://github.com/z980944038-dev/armbridge-downloads/releases/latest)**
+> **[点击下载最新版本 `v1.10.0-cn.49` →](https://github.com/z980944038-dev/armbridge-downloads/releases/latest)**
 
-**ArmBridge** 是面向 iPhone / iPad 的跨平台兼容运行环境与手机端免电脑 IPA 自签工具（基于 MIT 开源项目 [Slashplayed](https://github.com/paulstraw/slashplayed) 构建），支持 Wi-Fi 与 4G/5G 纯蜂窝启动、内置 6 大游戏/模拟器 IPA 商店源与 7 天自动续签。
+**ArmBridge** 是面向 iPhone / iPad 的跨平台兼容运行环境与手机端免电脑 IPA 自签工具（基于 MIT 开源项目 [Slashplayed](https://github.com/paulstraw/slashplayed) 构建），支持 Wi-Fi 与 4G/5G 纯蜂窝启动、免 VPN 手机端在线更新、极简 OLED 虚拟手柄、内置 6 大游戏/模拟器 IPA 商店源与 7 天自动续签。
 
 ![ArmBridge 新手 4 步极速安装总览](docs/images/01-quick-flow.png)
 
@@ -28,10 +28,10 @@
 
 | 你的设备 / 场景 | 下载这个文件 | 一句话说明 |
 | :--- | :--- | :--- |
-| **Windows 电脑（推荐新手）** | `armbridge-compat-windows-x64-setup-1.10.0-cn.46.exe` | Windows 10/11 64 位，双击安装，插手机一键搞定 |
-| **Mac 电脑（推荐新手）** | `armbridge-compat-macos-universal-1.10.0-cn.46.pkg` | macOS 13+（M 系列 / Intel 通用），免 Xcode，插手机一键搞定 |
-| **已有自签工具（免费 Apple ID）** | `armbridge-compat-ios-selfsign-1.10.0-cn.46.ipa` | 适用于 SideStore / AltStore / Sideloadly（占 2 个 App ID，配 Clash Mi） |
-| **已有付费证书（免装 Clash Mi）** | `armbridge-compat-ios-paid-vpn-1.10.0-cn.46.ipa` | 需带 `packet-tunnel-provider` 权限的付费开发者/个人证书（内置 ArmBridge VPN） |
+| **Windows 电脑（推荐新手）** | `armbridge-compat-windows-x64-setup-1.10.0-cn.49.exe` | Windows 10/11 64 位，双击安装，插手机一键搞定 |
+| **Mac 电脑（推荐新手）** | `armbridge-compat-macos-universal-1.10.0-cn.49.pkg` | macOS 13+（M 系列 / Intel 通用），免 Xcode，插手机一键搞定 |
+| **已有自签工具（免费 Apple ID）** | `armbridge-compat-ios-selfsign-1.10.0-cn.49.ipa` | 适用于 SideStore / AltStore / Sideloadly（占 2 个 App ID，配 Clash Mi） |
+| **已有付费证书（免装 Clash Mi）** | `armbridge-compat-ios-paid-vpn-1.10.0-cn.49.ipa` | 需带 `packet-tunnel-provider` 权限的付费开发者/个人证书（内置 ArmBridge VPN） |
 
 > **小提示**：普通玩家直接用免费 Apple ID + 电脑端（`.exe` 或 `.pkg`）最省心，电脑端会自动区分你的账号是免费还是付费，自动装好证书、配对和镜像。
 
@@ -128,7 +128,7 @@
 > 卸载会清空本地已下载的全部游戏数据和插件。请永远使用**覆盖安装**。
 
 - **免费 Apple ID 7 天自动续签**：只要在 ArmBridge **设置 → 账号与 7 天续签** 中保持 Apple 登录有效、开启 Clash Mi，剩余有效期 ≤ 5 天时打开 App 会自动后台续签（且到期前 24 小时发送本地通知提醒）；也可在虚拟库顶部提示条或「已装管理」里点 **「一键续签」**。
-- **更新 ArmBridge 到新版**：重新下载最新 `.exe` / `.pkg` 或 `.ipa` 直接**覆盖安装**即可，原有游戏数据与自签记录全部保留。
+- **手机端免电脑在线更新（v1.10.0-cn.49 起支持免 VPN + 4G/5G 流量）**：进入 **设置 → 关于 ArmBridge 模拟器 → 检查并在线更新（免电脑）** 即可直接经国内加速线路检查 ECDSA-P256 签名清单、下载并原地覆盖重签（纯 4G/5G 流量下仅最后 3 秒推送覆盖时开一次 5 秒飞行模式唤醒端口即可装完，100% 保留魔兽数据与插件）；也可随时用最新 `.exe` / `.pkg` / `.ipa` 覆盖安装。
 
 ---
 
