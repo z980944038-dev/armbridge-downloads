@@ -1,32 +1,32 @@
 {
   "assets": [
     {
-      "github_url": "https://github.com/z980944038-dev/armbridge-downloads/releases/download/v1.10.0-cn.49/armbridge-compat-ios-selfsign-1.10.0-cn.49.ipa",
+      "github_url": "https://github.com/z980944038-dev/armbridge-downloads/releases/download/v1.10.0-cn.50/armbridge-compat-ios-selfsign-1.10.0-cn.50.ipa",
       "mirrors": [
-        "https://gh-proxy.com/https://github.com/z980944038-dev/armbridge-downloads/releases/download/v1.10.0-cn.49/armbridge-compat-ios-selfsign-1.10.0-cn.49.ipa",
-        "https://ghproxy.net/https://github.com/z980944038-dev/armbridge-downloads/releases/download/v1.10.0-cn.49/armbridge-compat-ios-selfsign-1.10.0-cn.49.ipa"
+        "https://gh-proxy.com/https://github.com/z980944038-dev/armbridge-downloads/releases/download/v1.10.0-cn.50/armbridge-compat-ios-selfsign-1.10.0-cn.50.ipa",
+        "https://ghproxy.net/https://github.com/z980944038-dev/armbridge-downloads/releases/download/v1.10.0-cn.50/armbridge-compat-ios-selfsign-1.10.0-cn.50.ipa"
       ],
-      "name": "armbridge-compat-ios-selfsign-1.10.0-cn.49.ipa",
-      "sha256": "4c44dc33dbd1b92fedcf7d5923118fca4a07ab031a316ac33a4c76775ebe0ffa",
-      "size": 16154982,
+      "name": "armbridge-compat-ios-selfsign-1.10.0-cn.50.ipa",
+      "sha256": "d02f146ad8e48792d19687138cd82f014012fa19f5d3aadaa3ee1612566c9f08",
+      "size": 16162056,
       "variant": "standard"
     },
     {
-      "github_url": "https://github.com/z980944038-dev/armbridge-downloads/releases/download/v1.10.0-cn.49/armbridge-compat-ios-paid-vpn-1.10.0-cn.49.ipa",
+      "github_url": "https://github.com/z980944038-dev/armbridge-downloads/releases/download/v1.10.0-cn.50/armbridge-compat-ios-paid-vpn-1.10.0-cn.50.ipa",
       "mirrors": [
-        "https://gh-proxy.com/https://github.com/z980944038-dev/armbridge-downloads/releases/download/v1.10.0-cn.49/armbridge-compat-ios-paid-vpn-1.10.0-cn.49.ipa",
-        "https://ghproxy.net/https://github.com/z980944038-dev/armbridge-downloads/releases/download/v1.10.0-cn.49/armbridge-compat-ios-paid-vpn-1.10.0-cn.49.ipa"
+        "https://gh-proxy.com/https://github.com/z980944038-dev/armbridge-downloads/releases/download/v1.10.0-cn.50/armbridge-compat-ios-paid-vpn-1.10.0-cn.50.ipa",
+        "https://ghproxy.net/https://github.com/z980944038-dev/armbridge-downloads/releases/download/v1.10.0-cn.50/armbridge-compat-ios-paid-vpn-1.10.0-cn.50.ipa"
       ],
-      "name": "armbridge-compat-ios-paid-vpn-1.10.0-cn.49.ipa",
-      "sha256": "c7cbe53cbdfd5e6f6b85f534d7497578a0ae99cacf2ef78052a0f15957fca342",
-      "size": 16164961,
+      "name": "armbridge-compat-ios-paid-vpn-1.10.0-cn.50.ipa",
+      "sha256": "ee13825a6a724e6819516ca193b6d3a9a2fe83fed580f5e3dafa3df6dbfd74ea",
+      "size": 16172025,
       "variant": "paid-vpn"
     }
   ],
-  "body": "• 免 VPN 国内直连加速更新：内置经 ECDSA-P256 离线签名的更新清单与多线路自动切换，国内无科学上网即可高速检查与下载新版；\n• 无需 Wi-Fi / 无需提前开 Clash Mi：4G/5G 流量可直接完成下载、验签与本机重签；仅最后 3 秒本地推送覆盖时自动引导开启回环（纯蜂窝下开 5 秒飞行模式唤醒即装完）；\n• 修复原地自更新安装包标识白名单与付费 VPN 通道提示，100% 保留魔兽数据、插件与配置。",
-  "name": "ArmBridge v1.10.0-cn.49",
-  "published_at": "2027-01-02T09:07:36Z",
+  "body": "### ArmBridge v1.10.0-cn.50 更新说明\n\n- **内置 IPA 商店直连 Android 17 与全平台引擎**：置顶预装 **Andarium 1.4（Kernarium Android 17 原生 Linux 6.18 + Metal 4 内核）** 与 **Husk 3.5.1（Android APK 原生转译 + 内置 Android 17 + PS4 + Henge macOS 源）**，打开商店即可一键下载自签，老版本自动迁移保留已有源。\n- **默认开启 autoJit 无线 JIT**：安装 Andarium / Husk / Henge 等全平台引擎时默认开启 `autoJit`，配合 ArmBridge 内置自签、7 天自动续签与 `SPJitHelper` 无线 JIT 一键启动。\n- **1.28 GB 大包极速打包 + 免 VPN 镜像容灾**：`spapple` 打包对 ≥32 MB 与 `.erofs/.img/.zst/.lz4/.apk` 文件直存不重复压缩，大包回环安装超时扩展至 720s；订阅源与 GitHub Release 下载支持国内免 VPN 镜像自动切换与 ZIP 魔数防拦截校验。",
+  "name": "ArmBridge v1.10.0-cn.50",
+  "published_at": "2027-01-02T10:16:55Z",
   "repo": "z980944038-dev/armbridge-downloads",
   "schema": 1,
-  "tag_name": "v1.10.0-cn.49"
+  "tag_name": "v1.10.0-cn.50"
 }
