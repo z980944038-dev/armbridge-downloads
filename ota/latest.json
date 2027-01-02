@@ -1,0 +1,32 @@
+{
+  "assets": [
+    {
+      "github_url": "https://github.com/z980944038-dev/armbridge-downloads/releases/download/v1.10.0-cn.49/armbridge-compat-ios-selfsign-1.10.0-cn.49.ipa",
+      "mirrors": [
+        "https://gh-proxy.com/https://github.com/z980944038-dev/armbridge-downloads/releases/download/v1.10.0-cn.49/armbridge-compat-ios-selfsign-1.10.0-cn.49.ipa",
+        "https://ghproxy.net/https://github.com/z980944038-dev/armbridge-downloads/releases/download/v1.10.0-cn.49/armbridge-compat-ios-selfsign-1.10.0-cn.49.ipa"
+      ],
+      "name": "armbridge-compat-ios-selfsign-1.10.0-cn.49.ipa",
+      "sha256": "f81de7ba46e68e429b1d2371f49f112bc7d5c17a39c4a4df12ed7d62789ca33d",
+      "size": 16154987,
+      "variant": "standard"
+    },
+    {
+      "github_url": "https://github.com/z980944038-dev/armbridge-downloads/releases/download/v1.10.0-cn.49/armbridge-compat-ios-paid-vpn-1.10.0-cn.49.ipa",
+      "mirrors": [
+        "https://gh-proxy.com/https://github.com/z980944038-dev/armbridge-downloads/releases/download/v1.10.0-cn.49/armbridge-compat-ios-paid-vpn-1.10.0-cn.49.ipa",
+        "https://ghproxy.net/https://github.com/z980944038-dev/armbridge-downloads/releases/download/v1.10.0-cn.49/armbridge-compat-ios-paid-vpn-1.10.0-cn.49.ipa"
+      ],
+      "name": "armbridge-compat-ios-paid-vpn-1.10.0-cn.49.ipa",
+      "sha256": "ff76ba7c9607bca72dbb38c1e5c555e01db9ff46d815c39acb49a1aaf76bacbc",
+      "size": 16164971,
+      "variant": "paid-vpn"
+    }
+  ],
+  "body": "• 免 VPN 国内直连加速更新：内置经 ECDSA-P256 离线签名的更新清单与多线路自动切换，国内无科学上网即可高速检查与下载新版；\n• 无需 Wi-Fi / 无需提前开 Clash Mi：4G/5G 流量可直接完成下载、验签与本机重签；仅最后 3 秒本地推送覆盖时自动引导开启回环（纯蜂窝下开 5 秒飞行模式唤醒即装完）；\n• 修复原地自更新安装包标识白名单与付费 VPN 通道提示，100% 保留魔兽数据、插件与配置。",
+  "name": "ArmBridge v1.10.0-cn.49",
+  "published_at": "2027-01-02T08:37:01Z",
+  "repo": "z980944038-dev/armbridge-downloads",
+  "schema": 1,
+  "tag_name": "v1.10.0-cn.49"
+}
