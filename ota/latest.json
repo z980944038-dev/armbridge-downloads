@@ -7,8 +7,8 @@
         "https://ghproxy.net/https://github.com/z980944038-dev/armbridge-downloads/releases/download/v1.10.0-cn.49/armbridge-compat-ios-selfsign-1.10.0-cn.49.ipa"
       ],
       "name": "armbridge-compat-ios-selfsign-1.10.0-cn.49.ipa",
-      "sha256": "f81de7ba46e68e429b1d2371f49f112bc7d5c17a39c4a4df12ed7d62789ca33d",
-      "size": 16154987,
+      "sha256": "4c44dc33dbd1b92fedcf7d5923118fca4a07ab031a316ac33a4c76775ebe0ffa",
+      "size": 16154982,
       "variant": "standard"
     },
     {
@@ -18,14 +18,14 @@
         "https://ghproxy.net/https://github.com/z980944038-dev/armbridge-downloads/releases/download/v1.10.0-cn.49/armbridge-compat-ios-paid-vpn-1.10.0-cn.49.ipa"
       ],
       "name": "armbridge-compat-ios-paid-vpn-1.10.0-cn.49.ipa",
-      "sha256": "ff76ba7c9607bca72dbb38c1e5c555e01db9ff46d815c39acb49a1aaf76bacbc",
-      "size": 16164971,
+      "sha256": "c7cbe53cbdfd5e6f6b85f534d7497578a0ae99cacf2ef78052a0f15957fca342",
+      "size": 16164961,
       "variant": "paid-vpn"
     }
   ],
   "body": "• 免 VPN 国内直连加速更新：内置经 ECDSA-P256 离线签名的更新清单与多线路自动切换，国内无科学上网即可高速检查与下载新版；\n• 无需 Wi-Fi / 无需提前开 Clash Mi：4G/5G 流量可直接完成下载、验签与本机重签；仅最后 3 秒本地推送覆盖时自动引导开启回环（纯蜂窝下开 5 秒飞行模式唤醒即装完）；\n• 修复原地自更新安装包标识白名单与付费 VPN 通道提示，100% 保留魔兽数据、插件与配置。",
   "name": "ArmBridge v1.10.0-cn.49",
-  "published_at": "2027-01-02T08:37:01Z",
+  "published_at": "2027-01-02T09:07:36Z",
   "repo": "z980944038-dev/armbridge-downloads",
   "schema": 1,
   "tag_name": "v1.10.0-cn.49"
